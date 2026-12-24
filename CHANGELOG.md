@@ -1,6 +1,13 @@
 # Changelog
 
-## [1.0.0-rc.2] - Unreleased
+## [1.0.0-rc.3] - 2026-12-24
+
+- Link the XMemo privacy notice, terms, subprocessors and support from the README.
+- State in the policy that health, payment card, bank account and government ID data is never saved.
+- Describe the marketplace wrapper folder and the open marketplace pull request; mark older audit records as historical.
+- No change to the MCP endpoint, the authorization flow or the four workflows.
+
+## [1.0.0-rc.2] - 2026-10-13
 
 - Declare the supported manifest version/license and validate version parity.
 - Keep DCR-compatible URL-only MCP config after Cloud rejected a scopes-only override; document actual requested permissions.

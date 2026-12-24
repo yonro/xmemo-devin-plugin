@@ -1,5 +1,12 @@
 # Devin compatibility audit
 
+> **Historical record from 2026-10-13.** Later tests on the same day completed
+> consent, tool discovery, read and write, resume, isolation and revocation, and
+> the plugin was proposed in
+> [marketplace pull request #85](https://github.com/CognitionAI/devin-marketplace/pull/85).
+> See the [acceptance record](../scripts/acceptance_test.md) for the latest results. Handoff is still
+> only partly verified.
+
 Audit date: 2026-10-13 (Asia/Tokyo). Scope: this repository's plugin,
 four skills, hosted MCP declaration, Cloud/CLI installation and release path.
 This is not certification of every Devin product feature. Optional features

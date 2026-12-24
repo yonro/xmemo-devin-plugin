@@ -2,7 +2,7 @@
 
 XMemo for Devin is a Devin plugin that connects Devin to the hosted XMemo MCP service at `https://xmemo.dev/mcp` and provides four focused workflows for durable project memory and cross-agent continuity.
 
-> **Release status:** v1.0.0-rc.2 development candidate. Devin account/session validation and marketplace admission remain separate gates and are not claimed here.
+> **Release status:** v1.0.0-rc.3 release candidate, proposed for the Devin marketplace in [pull request #85](https://github.com/CognitionAI/devin-marketplace/pull/85). Listing is decided by Cognition and is not claimed here. The [acceptance record](scripts/acceptance_test.md) lists what was tested in Devin and what is still open.
 
 ## What is included
 
@@ -42,21 +42,30 @@ python scripts/validate_package.py
 python -m unittest discover -s tests -p 'test_*.py' -v
 ```
 
-The live endpoint currently responds with `401 Unauthorized` without authorization, while OAuth discovery is available. See [docs/verification.md](docs/verification.md) for the evidence matrix and the blocked Devin steps.
+The live endpoint currently responds with `401 Unauthorized` without authorization, while OAuth discovery is available. See [docs/verification.md](docs/verification.md) for the dated evidence and the [acceptance record](scripts/acceptance_test.md) for the latest results.
 
-## Marketplace preparation
+## Marketplace listing
 
-The official marketplace accepts a third-party plugin as a URL pinned to a full 40-character commit SHA. After this repository is pushed and tested, add an object like this to a fork of `CognitionAI/devin-marketplace`:
+The Devin marketplace lists a third-party plugin through a wrapper folder,
+`plugins/xmemo`, that pins this repository to a full 40-character commit SHA.
+A new version of this plugin reaches the marketplace only when the `sha` in that
+wrapper changes.
 
-```json
-{
-  "source": "url",
-  "url": "https://github.com/yonro/xmemo-devin-plugin.git",
-  "sha": "<tested-40-character-commit-sha>"
-}
-```
+## Privacy, terms and support
 
-Do not open that marketplace pull request until the owner reviews the prepared diff and accepts the marketplace CLA terms.
+The XMemo service is operated by Yonro Co., Ltd.
+
+- [Privacy Notice](https://xmemo.dev/legal/privacy)
+- [Terms of Service](https://xmemo.dev/legal/tos)
+- [Subprocessors](https://xmemo.dev/legal/subprocessors)
+- [Support](https://xmemo.dev/support): support@xmemo.dev
+- Security reports: security@xmemo.dev
+
+Do not use this plugin to store health information, payment card data,
+credentials or government identifiers.
+
+XMemo is an independent product. It is not made, certified or endorsed by
+Cognition.
 
 ## Claude workflow reuse and releases
 

@@ -1,6 +1,6 @@
 {
   "name": "xmemo",
-  "version": "1.0.0-rc.2",
+  "version": "1.0.0-rc.3",
   "description": "Durable project memory and cross-agent continuity for Devin through XMemo's hosted MCP service.",
   "author": {
     "name": "XMemo",

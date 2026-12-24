@@ -1,7 +1,7 @@
 # Real Devin acceptance
 
-Status: PARTIAL: Cloud installation passed; authenticated MCP acceptance is blocked. Static validation does
-not establish runtime acceptance. Record plugin SHA, Devin version, date and
+Status: PARTIAL. All steps except tool discovery and handoff passed on 2026-10-13; see the
+[acceptance record](../scripts/acceptance_test.md). Static validation does not establish runtime acceptance. Record plugin SHA, Devin version, date and
 redacted evidence for each case. Never commit tokens or personal memory content.
 
 For a detailed step-by-step test guide with evidence templates, see [scripts/acceptance_test.md](../scripts/acceptance_test.md).
@@ -20,5 +20,5 @@ For a detailed step-by-step test guide with evidence templates, see [scripts/acc
 
 Record PASS/FAIL/BLOCKED for installation, activation, discovery, OAuth, identity,
 read, write, user isolation, workspace isolation, revocation and session resume.
-Missing cases block GA and marketplace submission. Review the Marketplace CLA
-before opening a PR; preparation is not authorization to submit.
+Missing cases block GA. The owner accepted the marketplace developer terms and approved the
+release-candidate listing on 2026-12-24 with the open cases disclosed in the pull request.

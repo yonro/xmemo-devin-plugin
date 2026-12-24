@@ -20,7 +20,9 @@ This record reports the real Devin CLI and Devin Cloud Personal checks executed 
 | 8. Revocation & reconnection | **PASS** | After provider-side revocation, the old Devin refresh token was rejected with `invalid_grant` and the MCP connection reported `invalid_token`. Local XMemo credentials were removed, a fresh consent flow completed successfully, and a new Devin CLI `get_mcp_identity` call returned `AUTH_OK`. |
 | 9. Cleanup & screenshots | **PASS** | Both exact synthetic records were soft-deleted and the scoped recall no longer returned either record. No credentials were added to the repository; package validation, unit tests, and CI passed. OAuth consent and Cloud plugin detail screenshots were captured in the task evidence directory. |
 
-**Overall result:** **BLOCKED for GA/marketplace submission** until handoff has complete evidence and the Devin tool-wrapper compatibility issue is resolved or formally accepted.
+**Overall result:** **BLOCKED for GA** until handoff has complete evidence and the Devin tool-wrapper compatibility issue is resolved or formally accepted. The owner approved a release-candidate marketplace listing on 2026-12-24; both open items are disclosed in [pull request #85](https://github.com/CognitionAI/devin-marketplace/pull/85).
+
+These results are for rc.2. Version rc.3 changes documentation and the policy text only and was not run through these steps again.
 
 ### Verified runtime facts
 
@@ -323,23 +325,22 @@ This record reports the real Devin CLI and Devin Cloud Personal checks executed 
 | 2. Activation & OAuth | PASS | CLI and Cloud consent scopes verified |
 | 3. Tool Discovery | PARTIAL | Live tools verified; wrapper/identity follow-up remains |
 | 4. Read & Write | PASS | Direct write, checkpoint, and new-session recall verified |
-| 5. Session Resume | PARTIAL | Cross-process recall verified; Git staleness flow incomplete |
+| 5. Session Resume | PASS | New session marked the checkpoint stale after a Git commit and asked for reconciliation |
 | 6. Handoff | PARTIAL | Skill present; verifiable package/partial-write evidence incomplete |
 | 7. Isolation | PASS | Separate synthetic record was invisible and immutable from the active Devin account |
 | 8. Revocation | PASS | Provider revocation rejected the old token; fresh consent and identity succeeded |
 | 9. Cleanup | PASS | Exact synthetic records soft-deleted and checked |
 
-**Overall Result:** BLOCKED
+**Overall Result:** BLOCKED for GA; release-candidate listing approved by the owner on 2026-12-24
 
 **Blockers:**
 - [ ] Handoff package/partial-write evidence is still unavailable because Devin Cloud bridge reports organization `out_of_quota`.
-- [ ] Provider-side OAuth grant revocation and reconnection remain unavailable from the current account controls.
+- [ ] Devin's generic `mcp_call_tool` wrapper sometimes omits `server_name`; direct tool calls work.
 - [ ] If any test is FAIL, document the failure and root cause
 
 **Recommendation:**
-- [ ] Ready for GA and marketplace submission
-- [x] Needs fixes before submission
-- [x] Cannot proceed without resolving blockers
+- [ ] Ready for GA
+- [x] Release-candidate listing, with the open items disclosed in the pull request
 
 ---
 
@@ -352,8 +353,5 @@ This record reports the real Devin CLI and Devin Cloud Personal checks executed 
 - Screenshots attached: **Yes, task evidence directory**
 - Cleanup verified: **Yes, exact synthetic records soft-deleted**
 
-**Do not open marketplace PR until:**
-1. All test cases pass
-2. Screenshots are captured and redacted
-3. Cleanup is verified
-4. You have reviewed and agreed to the CLA in CognitionAI/devin-marketplace
+The owner reviewed and accepted the Cognition App Developer Terms on 2026-12-24.
+GA still needs every test case to pass.

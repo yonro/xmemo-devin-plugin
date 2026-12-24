@@ -1,5 +1,12 @@
 # Devin runtime evidence — 2026-10-13
 
+> **Historical record from 2026-10-13.** Later tests on the same day completed
+> consent, tool discovery, read and write, resume, isolation and revocation, and
+> the plugin was proposed in
+> [marketplace pull request #85](https://github.com/CognitionAI/devin-marketplace/pull/85).
+> See the [acceptance record](../scripts/acceptance_test.md) for the latest results. Handoff is still
+> only partly verified.
+
 This record contains only synthetic acceptance data. No personal memory,
 project record, knowledge item, token, cookie, or credential is included.
 
